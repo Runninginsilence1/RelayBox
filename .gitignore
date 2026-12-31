@@ -16,4 +16,5 @@ clients/android/app/build/
 clients/android/build/
 clients/windows/**/bin/
 clients/windows/**/obj/
+clients/windows/relaybox-gpui/target/
 clients/apple/local.xcconfig

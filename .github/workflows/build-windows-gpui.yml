@@ -1,0 +1,38 @@
+name: Build Windows GPUI Client
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "clients/windows/relaybox-gpui/**"
+      - ".github/workflows/build-windows-gpui.yml"
+  workflow_dispatch:
+
+jobs:
+  build-windows-gpui:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Rust toolchain
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Cache Cargo
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+            clients/windows/relaybox-gpui/target
+          key: ${{ runner.os }}-cargo-gpui-${{ hashFiles('clients/windows/relaybox-gpui/Cargo.toml') }}
+
+      - name: Build release binary
+        working-directory: clients/windows/relaybox-gpui
+        run: cargo build --release
+
+      - name: Upload Windows GPUI Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: relaybox-gpui-windows-x64
+          path: clients/windows/relaybox-gpui/target/release/relaybox-gpui.exe
