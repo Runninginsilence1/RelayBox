@@ -1,0 +1,614 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		16ACE4F84D1CA05CE5BAAAC9 /* RelayBoxKit in Frameworks */ = {isa = PBXBuildFile; productRef = 900FC0D72009238D57DD09E8 /* RelayBoxKit */; };
+		4401610597E958F32877AFE5 /* QRScannerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F6141CA4447818F55FE5AD91 /* QRScannerView.swift */; };
+		69BC152E32C3192E6D2A6D31 /* ShareViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 59F87261C75CA9FB1E7AF8A1 /* ShareViewController.swift */; };
+		6D9EA7C701D74E32EBB25AC2 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = F30F648D7A66DFCDC3DECCF2 /* Assets.xcassets */; };
+		6E503EFBAE45BEFA3BFA053F /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = F30F648D7A66DFCDC3DECCF2 /* Assets.xcassets */; };
+		95CF82BE8D542EBCF1143616 /* MacPopoverView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 269464D9558416FFC51A47CE /* MacPopoverView.swift */; };
+		ABBAE32EC30DF93B8169A92F /* GlobalHotKey.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2486742C3AA50613A4C55096 /* GlobalHotKey.swift */; };
+		BC76257D07359190A10CFB89 /* RelayBoxKit in Frameworks */ = {isa = PBXBuildFile; productRef = 2590FE7B170F83A245D90271 /* RelayBoxKit */; };
+		CE5C2AE67FA87F97A8A99BE6 /* RelayBoxMacApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 27A4CCA26383267024C47FA3 /* RelayBoxMacApp.swift */; };
+		D268C1D14E9A85ADBDAEF7DA /* RelayBoxKit in Frameworks */ = {isa = PBXBuildFile; productRef = AB5040381F44835647408286 /* RelayBoxKit */; };
+		DA9EBAE758EC24C8A1BFE29E /* RelayBoxiOSApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = F656FA256FC0D2B4417595B6 /* RelayBoxiOSApp.swift */; };
+		F0084A2DB5A22E9C81C06D42 /* RelayBoxShare.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = C88F2A0AA4C4885A170F959B /* RelayBoxShare.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		F56B1798F148A88DE0FAAECB /* iOSContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 40104440AAEC977D3D2AC1E7 /* iOSContentView.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		497E38BD1521BDCF4ACBAD53 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = DC29930F8C082B341F3F3BC5 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = CA99FAE1AAB514404C763BAD;
+			remoteInfo = RelayBoxShare;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		4190333573B20C6F85CEB798 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				F0084A2DB5A22E9C81C06D42 /* RelayBoxShare.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		0995D5DFB1ADB4FA4662863F /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		2486742C3AA50613A4C55096 /* GlobalHotKey.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GlobalHotKey.swift; sourceTree = "<group>"; };
+		269464D9558416FFC51A47CE /* MacPopoverView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MacPopoverView.swift; sourceTree = "<group>"; };
+		27A4CCA26383267024C47FA3 /* RelayBoxMacApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RelayBoxMacApp.swift; sourceTree = "<group>"; };
+		40104440AAEC977D3D2AC1E7 /* iOSContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = iOSContentView.swift; sourceTree = "<group>"; };
+		59F87261C75CA9FB1E7AF8A1 /* ShareViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShareViewController.swift; sourceTree = "<group>"; };
+		93B90C45F19DCE353EAB6403 /* RelayBoxKit */ = {isa = PBXFileReference; lastKnownFileType = folder; name = RelayBoxKit; path = RelayBoxKit; sourceTree = SOURCE_ROOT; };
+		AB97100058E61A4E8C1FB031 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		AF52BE4C93460F15869CABC0 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		C88F2A0AA4C4885A170F959B /* RelayBoxShare.appex */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = "wrapper.app-extension"; path = RelayBoxShare.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		D75453AE02758B69E569FC19 /* RelayBoxMac.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = RelayBoxMac.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		E456CF4FF235BC327BB66B42 /* RelayBoxiOS.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = RelayBoxiOS.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		F30F648D7A66DFCDC3DECCF2 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		F6141CA4447818F55FE5AD91 /* QRScannerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QRScannerView.swift; sourceTree = "<group>"; };
+		F656FA256FC0D2B4417595B6 /* RelayBoxiOSApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RelayBoxiOSApp.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		7EE54914B5A559FB5CE99BF9 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				16ACE4F84D1CA05CE5BAAAC9 /* RelayBoxKit in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		968FDB600541A36DBE2F6274 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				D268C1D14E9A85ADBDAEF7DA /* RelayBoxKit in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		B17846F5C25C927C31C7C776 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				BC76257D07359190A10CFB89 /* RelayBoxKit in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		418D5B2DF0739C63EE8D2DCE /* Packages */ = {
+			isa = PBXGroup;
+			children = (
+				93B90C45F19DCE353EAB6403 /* RelayBoxKit */,
+			);
+			name = Packages;
+			sourceTree = "<group>";
+		};
+		556491EE35DE878CA4909A29 /* RelayBoxiOS */ = {
+			isa = PBXGroup;
+			children = (
+				AF52BE4C93460F15869CABC0 /* Info.plist */,
+				40104440AAEC977D3D2AC1E7 /* iOSContentView.swift */,
+				F6141CA4447818F55FE5AD91 /* QRScannerView.swift */,
+				F656FA256FC0D2B4417595B6 /* RelayBoxiOSApp.swift */,
+			);
+			path = RelayBoxiOS;
+			sourceTree = "<group>";
+		};
+		7704338D88612BC4E8C3DE6C = {
+			isa = PBXGroup;
+			children = (
+				F30F648D7A66DFCDC3DECCF2 /* Assets.xcassets */,
+				418D5B2DF0739C63EE8D2DCE /* Packages */,
+				556491EE35DE878CA4909A29 /* RelayBoxiOS */,
+				CA70029021EA1FA10CD5C73F /* RelayBoxMac */,
+				A631A5D31E73029648DC08A1 /* RelayBoxShare */,
+				81852BADA74A1DE61FE5C4E2 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		81852BADA74A1DE61FE5C4E2 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				E456CF4FF235BC327BB66B42 /* RelayBoxiOS.app */,
+				D75453AE02758B69E569FC19 /* RelayBoxMac.app */,
+				C88F2A0AA4C4885A170F959B /* RelayBoxShare.appex */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		A631A5D31E73029648DC08A1 /* RelayBoxShare */ = {
+			isa = PBXGroup;
+			children = (
+				0995D5DFB1ADB4FA4662863F /* Info.plist */,
+				59F87261C75CA9FB1E7AF8A1 /* ShareViewController.swift */,
+			);
+			path = RelayBoxShare;
+			sourceTree = "<group>";
+		};
+		CA70029021EA1FA10CD5C73F /* RelayBoxMac */ = {
+			isa = PBXGroup;
+			children = (
+				2486742C3AA50613A4C55096 /* GlobalHotKey.swift */,
+				AB97100058E61A4E8C1FB031 /* Info.plist */,
+				269464D9558416FFC51A47CE /* MacPopoverView.swift */,
+				27A4CCA26383267024C47FA3 /* RelayBoxMacApp.swift */,
+			);
+			path = RelayBoxMac;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		827DAEE93D5085DAF6F78A1C /* RelayBoxMac */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 869C096E1F635A722813AA70 /* Build configuration list for PBXNativeTarget "RelayBoxMac" */;
+			buildPhases = (
+				58CDCA56F25A80BEF868E188 /* Sources */,
+				0D73AE4D8DE33819CFCE904A /* Resources */,
+				B17846F5C25C927C31C7C776 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = RelayBoxMac;
+			packageProductDependencies = (
+				2590FE7B170F83A245D90271 /* RelayBoxKit */,
+			);
+			productName = RelayBoxMac;
+			productReference = D75453AE02758B69E569FC19 /* RelayBoxMac.app */;
+			productType = "com.apple.product-type.application";
+		};
+		CA99FAE1AAB514404C763BAD /* RelayBoxShare */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = FCDE69BE4536C70B7DF79C73 /* Build configuration list for PBXNativeTarget "RelayBoxShare" */;
+			buildPhases = (
+				A5AB118F8440E4E1B4EBCBD2 /* Sources */,
+				7EE54914B5A559FB5CE99BF9 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = RelayBoxShare;
+			packageProductDependencies = (
+				900FC0D72009238D57DD09E8 /* RelayBoxKit */,
+			);
+			productName = RelayBoxShare;
+			productReference = C88F2A0AA4C4885A170F959B /* RelayBoxShare.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+		E012A65D949E35D247120A95 /* RelayBoxiOS */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = D072A1930744544A4935E323 /* Build configuration list for PBXNativeTarget "RelayBoxiOS" */;
+			buildPhases = (
+				6F17835C005AD90CB90D85B7 /* Sources */,
+				C5AE9EBC1315A51A12B879F9 /* Resources */,
+				968FDB600541A36DBE2F6274 /* Frameworks */,
+				4190333573B20C6F85CEB798 /* Embed Foundation Extensions */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				B45267C6AECC6570EF7586E1 /* PBXTargetDependency */,
+			);
+			name = RelayBoxiOS;
+			packageProductDependencies = (
+				AB5040381F44835647408286 /* RelayBoxKit */,
+			);
+			productName = RelayBoxiOS;
+			productReference = E456CF4FF235BC327BB66B42 /* RelayBoxiOS.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		DC29930F8C082B341F3F3BC5 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+					827DAEE93D5085DAF6F78A1C = {
+						ProvisioningStyle = Automatic;
+					};
+					CA99FAE1AAB514404C763BAD = {
+						ProvisioningStyle = Automatic;
+					};
+					E012A65D949E35D247120A95 = {
+						ProvisioningStyle = Automatic;
+					};
+				};
+			};
+			buildConfigurationList = E818FF09AD56ABE0F36668B1 /* Build configuration list for PBXProject "RelayBox" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = 7704338D88612BC4E8C3DE6C;
+			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				DF1F01717F7734F96C974A2E /* XCLocalSwiftPackageReference "RelayBoxKit" */,
+			);
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 81852BADA74A1DE61FE5C4E2 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				827DAEE93D5085DAF6F78A1C /* RelayBoxMac */,
+				CA99FAE1AAB514404C763BAD /* RelayBoxShare */,
+				E012A65D949E35D247120A95 /* RelayBoxiOS */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		0D73AE4D8DE33819CFCE904A /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				6D9EA7C701D74E32EBB25AC2 /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		C5AE9EBC1315A51A12B879F9 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				6E503EFBAE45BEFA3BFA053F /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		58CDCA56F25A80BEF868E188 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				ABBAE32EC30DF93B8169A92F /* GlobalHotKey.swift in Sources */,
+				95CF82BE8D542EBCF1143616 /* MacPopoverView.swift in Sources */,
+				CE5C2AE67FA87F97A8A99BE6 /* RelayBoxMacApp.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		6F17835C005AD90CB90D85B7 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				4401610597E958F32877AFE5 /* QRScannerView.swift in Sources */,
+				DA9EBAE758EC24C8A1BFE29E /* RelayBoxiOSApp.swift in Sources */,
+				F56B1798F148A88DE0FAAECB /* iOSContentView.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A5AB118F8440E4E1B4EBCBD2 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				69BC152E32C3192E6D2A6D31 /* ShareViewController.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		B45267C6AECC6570EF7586E1 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = CA99FAE1AAB514404C763BAD /* RelayBoxShare */;
+			targetProxy = 497E38BD1521BDCF4ACBAD53 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		4776ACF3490A99638B6A65D2 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = RelayBoxiOS/RelayBoxiOS.entitlements;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CODE_SIGN_STYLE = Automatic;
+				INFOPLIST_FILE = RelayBoxiOS/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "$(RELAYBOX_BUNDLE_PREFIX).ios";
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		70EAA2B570F310AA336C3258 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = RelayBoxShare/RelayBoxShare.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				INFOPLIST_FILE = RelayBoxShare/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "$(RELAYBOX_BUNDLE_PREFIX).ios.share";
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		71797CE771E465AD2B25C032 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = RelayBoxiOS/RelayBoxiOS.entitlements;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CODE_SIGN_STYLE = Automatic;
+				INFOPLIST_FILE = RelayBoxiOS/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "$(RELAYBOX_BUNDLE_PREFIX).ios";
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		8BE4472F369AC7625B5EA05C /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				INFOPLIST_FILE = RelayBoxMac/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "$(RELAYBOX_BUNDLE_PREFIX).mac";
+				SDKROOT = macosx;
+			};
+			name = Release;
+		};
+		A48A7D0F10E678F5274131F1 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				INFOPLIST_FILE = RelayBoxMac/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "$(RELAYBOX_BUNDLE_PREFIX).mac";
+				SDKROOT = macosx;
+			};
+			name = Debug;
+		};
+		BF1659DFC914D32607757B82 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MARKETING_VERSION = 1.0.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				RELAYBOX_BUNDLE_PREFIX = com.relaybox;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		DAD0B8690F5195AEC98984C0 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = RelayBoxShare/RelayBoxShare.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				INFOPLIST_FILE = RelayBoxShare/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "$(RELAYBOX_BUNDLE_PREFIX).ios.share";
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		F7425E2190DFB24F07BF877D /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MARKETING_VERSION = 1.0.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				RELAYBOX_BUNDLE_PREFIX = com.relaybox;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		869C096E1F635A722813AA70 /* Build configuration list for PBXNativeTarget "RelayBoxMac" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A48A7D0F10E678F5274131F1 /* Debug */,
+				8BE4472F369AC7625B5EA05C /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		D072A1930744544A4935E323 /* Build configuration list for PBXNativeTarget "RelayBoxiOS" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				71797CE771E465AD2B25C032 /* Debug */,
+				4776ACF3490A99638B6A65D2 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		E818FF09AD56ABE0F36668B1 /* Build configuration list for PBXProject "RelayBox" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				F7425E2190DFB24F07BF877D /* Debug */,
+				BF1659DFC914D32607757B82 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		FCDE69BE4536C70B7DF79C73 /* Build configuration list for PBXNativeTarget "RelayBoxShare" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				DAD0B8690F5195AEC98984C0 /* Debug */,
+				70EAA2B570F310AA336C3258 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		DF1F01717F7734F96C974A2E /* XCLocalSwiftPackageReference "RelayBoxKit" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = RelayBoxKit;
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		2590FE7B170F83A245D90271 /* RelayBoxKit */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = RelayBoxKit;
+		};
+		900FC0D72009238D57DD09E8 /* RelayBoxKit */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = RelayBoxKit;
+		};
+		AB5040381F44835647408286 /* RelayBoxKit */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = RelayBoxKit;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = DC29930F8C082B341F3F3BC5 /* Project object */;
+}

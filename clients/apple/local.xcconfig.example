@@ -1,0 +1,4 @@
+// Copy this file to local.xcconfig (gitignored) and fill in your own Apple Developer Team ID
+// if you want to sign and deploy to physical iOS/macOS devices.
+DEVELOPMENT_TEAM =
+RELAYBOX_BUNDLE_PREFIX = com.relaybox

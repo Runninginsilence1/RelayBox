@@ -1,0 +1,117 @@
+name: RelayBox
+options:
+  bundleIdPrefix: com.relaybox
+  deploymentTarget:
+    iOS: "17.0"
+    macOS: "14.0"
+  xcodeVersion: "16.0"
+
+packages:
+  RelayBoxKit:
+    path: RelayBoxKit
+
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    RELAYBOX_BUNDLE_PREFIX: com.relaybox
+    MARKETING_VERSION: "1.0.0"
+    CURRENT_PROJECT_VERSION: "1"
+
+targets:
+  RelayBoxMac:
+    type: application
+    platform: macOS
+    sources:
+      - path: RelayBoxMac
+      - path: Assets.xcassets
+    dependencies:
+      - package: RelayBoxKit
+    info:
+      path: RelayBoxMac/Info.plist
+      properties:
+        CFBundleDisplayName: RelayBox
+        LSUIElement: true
+        NSLocalNetworkUsageDescription: "RelayBox 需要访问局域网以发现并连接你的家庭/公司中转服务端。"
+        NSBonjourServices:
+          - _relaybox._tcp
+        NSAppTransportSecurity:
+          NSAllowsArbitraryLoads: true
+          NSAllowsLocalNetworking: true
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: $(RELAYBOX_BUNDLE_PREFIX).mac
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        CODE_SIGN_STYLE: Automatic
+
+  RelayBoxiOS:
+    type: application
+    platform: iOS
+    sources:
+      - path: RelayBoxiOS
+        excludes:
+          - "*.entitlements"
+      - path: Assets.xcassets
+    dependencies:
+      - package: RelayBoxKit
+      - target: RelayBoxShare
+        embed: true
+    entitlements:
+      path: RelayBoxiOS/RelayBoxiOS.entitlements
+    info:
+      path: RelayBoxiOS/Info.plist
+      properties:
+        CFBundleDisplayName: RelayBox
+        UILaunchScreen: {}
+        NSCameraUsageDescription: "用于扫描 RelayBox 服务端配对二维码。"
+        NSPhotoLibraryAddUsageDescription: "用于将接收到的原图保存到系统相册。"
+        NSLocalNetworkUsageDescription: "RelayBox 需要访问局域网以自动发现并连接家庭/公司中转服务端。"
+        NSBonjourServices:
+          - _relaybox._tcp
+        NSAppTransportSecurity:
+          NSAllowsArbitraryLoads: true
+          NSAllowsLocalNetworking: true
+        CFBundleURLTypes:
+          - CFBundleURLName: com.relaybox.pair
+            CFBundleURLSchemes:
+              - relaybox
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: $(RELAYBOX_BUNDLE_PREFIX).ios
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        TARGETED_DEVICE_FAMILY: "1,2"
+        CODE_SIGN_STYLE: Automatic
+
+  RelayBoxShare:
+    type: app-extension
+    platform: iOS
+    sources:
+      - path: RelayBoxShare
+        excludes:
+          - "*.entitlements"
+    dependencies:
+      - package: RelayBoxKit
+    entitlements:
+      path: RelayBoxShare/RelayBoxShare.entitlements
+    info:
+      path: RelayBoxShare/Info.plist
+      properties:
+        CFBundleDisplayName: RelayBox
+        NSLocalNetworkUsageDescription: "用于通过局域网将分享内容发送到你的 RelayBox 服务端。"
+        NSAppTransportSecurity:
+          NSAllowsArbitraryLoads: true
+          NSAllowsLocalNetworking: true
+        NSExtension:
+          NSExtensionPrincipalClass: $(PRODUCT_MODULE_NAME).ShareViewController
+          NSExtensionPointIdentifier: com.apple.share-services
+          NSExtensionAttributes:
+            NSExtensionActivationRule:
+              NSExtensionActivationSupportsText: true
+              NSExtensionActivationSupportsWebURLWithMaxCount: 1
+              NSExtensionActivationSupportsImageWithMaxCount: 10
+              NSExtensionActivationSupportsMovieWithMaxCount: 10
+              NSExtensionActivationSupportsFileWithMaxCount: 10
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: $(RELAYBOX_BUNDLE_PREFIX).ios.share
+        TARGETED_DEVICE_FAMILY: "1,2"
+        CODE_SIGN_STYLE: Automatic
