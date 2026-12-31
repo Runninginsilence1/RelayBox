@@ -7,9 +7,6 @@ description = "RelayBox native Windows client built with Rust and GPUI (inspired
 [dependencies]
 gpui = "0.2.2"
 anyhow = "1"
-
-[target.'cfg(target_os = "macos")'.dependencies]
-gpui = { version = "0.2.2", features = ["runtime_shaders"] }
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
 tokio = { version = "1", features = ["rt-multi-thread", "sync", "time", "fs", "io-util"] }
@@ -24,6 +21,9 @@ image = { version = "0.25", default-features = false, features = ["png", "jpeg"]
 qrcode = "0.14"
 chrono = { version = "0.4", features = ["serde"] }
 open = "5"
+
+[target.'cfg(target_os = "macos")'.dependencies]
+gpui = { version = "0.2.2", features = ["runtime_shaders"] }
 
 [target.'cfg(windows)'.build-dependencies]
 winres = "0.1"
