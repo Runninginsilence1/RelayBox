@@ -9,6 +9,7 @@
 /* Begin PBXBuildFile section */
 		16ACE4F84D1CA05CE5BAAAC9 /* RelayBoxKit in Frameworks */ = {isa = PBXBuildFile; productRef = 900FC0D72009238D57DD09E8 /* RelayBoxKit */; };
 		4401610597E958F32877AFE5 /* QRScannerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F6141CA4447818F55FE5AD91 /* QRScannerView.swift */; };
+		5DAD345168DDAB861DAE88C6 /* FullscreenSwipeBack.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0D8FD1664BEEC2992FBCF6A2 /* FullscreenSwipeBack.swift */; };
 		69BC152E32C3192E6D2A6D31 /* ShareViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 59F87261C75CA9FB1E7AF8A1 /* ShareViewController.swift */; };
 		6D9EA7C701D74E32EBB25AC2 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = F30F648D7A66DFCDC3DECCF2 /* Assets.xcassets */; };
 		6E503EFBAE45BEFA3BFA053F /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = F30F648D7A66DFCDC3DECCF2 /* Assets.xcassets */; };
@@ -48,6 +49,7 @@
 
 /* Begin PBXFileReference section */
 		0995D5DFB1ADB4FA4662863F /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		0D8FD1664BEEC2992FBCF6A2 /* FullscreenSwipeBack.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FullscreenSwipeBack.swift; sourceTree = "<group>"; };
 		2486742C3AA50613A4C55096 /* GlobalHotKey.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GlobalHotKey.swift; sourceTree = "<group>"; };
 		269464D9558416FFC51A47CE /* MacPopoverView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MacPopoverView.swift; sourceTree = "<group>"; };
 		27A4CCA26383267024C47FA3 /* RelayBoxMacApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RelayBoxMacApp.swift; sourceTree = "<group>"; };
@@ -103,6 +105,7 @@
 		556491EE35DE878CA4909A29 /* RelayBoxiOS */ = {
 			isa = PBXGroup;
 			children = (
+				0D8FD1664BEEC2992FBCF6A2 /* FullscreenSwipeBack.swift */,
 				AF52BE4C93460F15869CABC0 /* Info.plist */,
 				40104440AAEC977D3D2AC1E7 /* iOSContentView.swift */,
 				F6141CA4447818F55FE5AD91 /* QRScannerView.swift */,
@@ -295,6 +298,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				5DAD345168DDAB861DAE88C6 /* FullscreenSwipeBack.swift in Sources */,
 				4401610597E958F32877AFE5 /* QRScannerView.swift in Sources */,
 				DA9EBAE758EC24C8A1BFE29E /* RelayBoxiOSApp.swift in Sources */,
 				F56B1798F148A88DE0FAAECB /* iOSContentView.swift in Sources */,

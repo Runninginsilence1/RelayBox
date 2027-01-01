@@ -29,6 +29,18 @@ struct iOSContentView: View {
             }
             .navigationTitle(client.activeServer?.name ?? "RelayBox")
             .navigationBarTitleDisplayMode(.inline)
+            .background(FullscreenSwipeBackEnabler())
+            .navigationDestination(isPresented: $showDownloadsSheet) {
+                iOSDownloadsPage(client: client, onShareFile: { url in
+                    shareFileURL = url
+                }, onToast: showToast)
+            }
+            .navigationDestination(isPresented: $showServerSheet) {
+                iOSServerManagerPage(client: client, onOpenScanner: {
+                    showServerSheet = false
+                    showScanner = true
+                })
+            }
             .toolbar {
                 ToolbarItem(placement: .topBarLeading) {
                     Menu {
@@ -116,18 +128,6 @@ struct iOSContentView: View {
                     }
                 }
             }
-        }
-        .sheet(isPresented: $showServerSheet) {
-            iOSServerManagerView(client: client, onOpenScanner: {
-                showServerSheet = false
-                showScanner = true
-            })
-        }
-        .sheet(isPresented: $showDownloadsSheet) {
-            iOSDownloadsSheet(client: client, onShareFile: { url in
-                showDownloadsSheet = false
-                shareFileURL = url
-            }, onToast: showToast)
         }
         .sheet(item: $shareFileURL) { url in
             ActivityShareSheet(items: [url])
@@ -702,113 +702,107 @@ struct iOSMessageCard: View {
     }
 }
 
-struct iOSDownloadsSheet: View {
+struct iOSDownloadsPage: View {
     @Bindable var client: RelayBoxClient
     let onShareFile: (URL) -> Void
     let onToast: (String) -> Void
-    @Environment(\.dismiss) private var dismiss
 
     var body: some View {
-        NavigationStack {
-            Group {
-                if client.downloads.records.isEmpty {
-                    ContentUnavailableView("暂无下载记录", systemImage: "arrow.down.circle", description: Text("下载的文件和视频进度与历史会保存在这里，中断后支持断点续传。"))
-                } else {
-                    List {
-                        ForEach(client.downloads.records) { rec in
-                            VStack(alignment: .leading, spacing: 6) {
+        Group {
+            if client.downloads.records.isEmpty {
+                ContentUnavailableView("暂无下载记录", systemImage: "arrow.down.circle", description: Text("下载的文件和视频进度与历史会保存在这里，中断后支持断点续传。"))
+            } else {
+                List {
+                    ForEach(client.downloads.records) { rec in
+                        VStack(alignment: .leading, spacing: 6) {
+                            HStack {
+                                Text(rec.fileName)
+                                    .font(.subheadline.weight(.medium))
+                                    .lineLimit(1)
+                                Spacer()
+                                Text(rec.updatedAt.formatted(date: .omitted, time: .shortened))
+                                    .font(.caption2)
+                                    .foregroundStyle(.secondary)
+                            }
+
+                            switch rec.state {
+                            case .downloading:
+                                ProgressView(value: rec.progress, total: 1.0)
                                 HStack {
-                                    Text(rec.fileName)
-                                        .font(.subheadline.weight(.medium))
+                                    Text(rec.formattedProgress)
+                                        .font(.caption2.monospacedDigit())
+                                        .foregroundStyle(.secondary)
+                                    Spacer()
+                                    Button("暂停") { client.downloads.cancel(id: rec.id) }
+                                        .font(.caption)
+                                }
+                            case .completed:
+                                HStack {
+                                    Label("已完成 · \(ByteCountFormatter.string(fromByteCount: rec.totalBytes > 0 ? rec.totalBytes : rec.receivedBytes, countStyle: .file))", systemImage: "checkmark.circle.fill")
+                                        .font(.caption)
+                                        .foregroundStyle(.green)
+                                    Spacer()
+                                    if let path = rec.localPath, FileManager.default.fileExists(atPath: path) {
+                                        Button("打开/分享") { onShareFile(URL(fileURLWithPath: path)) }
+                                            .font(.caption)
+                                    }
+                                }
+                            case .failed, .cancelled:
+                                HStack {
+                                    Label(rec.errorMessage ?? "已中断", systemImage: "exclamationmark.triangle.fill")
+                                        .font(.caption)
+                                        .foregroundStyle(.orange)
                                         .lineLimit(1)
                                     Spacer()
-                                    Text(rec.updatedAt.formatted(date: .omitted, time: .shortened))
-                                        .font(.caption2)
-                                        .foregroundStyle(.secondary)
-                                }
-
-                                switch rec.state {
-                                case .downloading:
-                                    ProgressView(value: rec.progress, total: 1.0)
-                                    HStack {
-                                        Text(rec.formattedProgress)
-                                            .font(.caption2.monospacedDigit())
-                                            .foregroundStyle(.secondary)
-                                        Spacer()
-                                        Button("暂停") { client.downloads.cancel(id: rec.id) }
-                                            .font(.caption)
-                                    }
-                                case .completed:
-                                    HStack {
-                                        Label("已完成 · \(ByteCountFormatter.string(fromByteCount: rec.totalBytes > 0 ? rec.totalBytes : rec.receivedBytes, countStyle: .file))", systemImage: "checkmark.circle.fill")
-                                            .font(.caption)
-                                            .foregroundStyle(.green)
-                                        Spacer()
-                                        if let path = rec.localPath, FileManager.default.fileExists(atPath: path) {
-                                            Button("打开/分享") { onShareFile(URL(fileURLWithPath: path)) }
-                                                .font(.caption)
-                                        }
-                                    }
-                                case .failed, .cancelled:
-                                    HStack {
-                                        Label(rec.errorMessage ?? "已中断", systemImage: "exclamationmark.triangle.fill")
-                                            .font(.caption)
-                                            .foregroundStyle(.orange)
-                                            .lineLimit(1)
-                                        Spacer()
-                                        if let srv = client.profiles.first(where: { $0.id == rec.serverID }) {
-                                            Button("继续下载") {
-                                                let stub = RelayMessage(
-                                                    id: rec.messageID,
-                                                    type: rec.isImage ? .image : .file,
-                                                    text: "",
-                                                    fileName: rec.fileName,
-                                                    fileSize: rec.totalBytes,
-                                                    mimeType: rec.mimeType,
-                                                    width: nil,
-                                                    height: nil,
-                                                    hasThumb: false,
-                                                    deviceName: "",
-                                                    pinned: false,
-                                                    createdAt: rec.updatedAt
-                                                )
-                                                client.downloads.startDownload(server: srv, message: stub, target: rec.target) { url in
-                                                    onToast("下载完成：\(rec.fileName)")
-                                                    if rec.target == .share { onShareFile(url) }
-                                                }
+                                    if let srv = client.profiles.first(where: { $0.id == rec.serverID }) {
+                                        Button("继续下载") {
+                                            let stub = RelayMessage(
+                                                id: rec.messageID,
+                                                type: rec.isImage ? .image : .file,
+                                                text: "",
+                                                fileName: rec.fileName,
+                                                fileSize: rec.totalBytes,
+                                                mimeType: rec.mimeType,
+                                                width: nil,
+                                                height: nil,
+                                                hasThumb: false,
+                                                deviceName: "",
+                                                pinned: false,
+                                                createdAt: rec.updatedAt
+                                            )
+                                            client.downloads.startDownload(server: srv, message: stub, target: rec.target) { url in
+                                                onToast("下载完成：\(rec.fileName)")
+                                                if rec.target == .share { onShareFile(url) }
                                             }
-                                            .font(.caption.weight(.semibold))
                                         }
+                                        .font(.caption.weight(.semibold))
                                     }
                                 }
                             }
-                            .padding(.vertical, 4)
                         }
-                        .onDelete { idxSet in
-                            for idx in idxSet {
-                                client.downloads.removeRecord(id: client.downloads.records[idx].id)
-                            }
+                        .padding(.vertical, 4)
+                    }
+                    .onDelete { idxSet in
+                        for idx in idxSet {
+                            client.downloads.removeRecord(id: client.downloads.records[idx].id)
                         }
                     }
                 }
             }
-            .navigationTitle("下载管理")
-            .navigationBarTitleDisplayMode(.inline)
-            .toolbar {
-                ToolbarItem(placement: .topBarLeading) {
-                    if client.downloads.records.contains(where: { $0.state == .completed }) {
-                        Button("清空已完成") { client.downloads.clearCompleted() }
-                    }
-                }
-                ToolbarItem(placement: .confirmationAction) {
-                    Button("完成") { dismiss() }
+        }
+        .navigationTitle("下载管理")
+        .navigationBarTitleDisplayMode(.inline)
+        .toolbar {
+            ToolbarItem(placement: .topBarTrailing) {
+                if client.downloads.records.contains(where: { $0.state == .completed }) {
+                    Button("清空已完成") { client.downloads.clearCompleted() }
                 }
             }
         }
     }
 }
 
-struct iOSServerManagerView: View {
+struct iOSServerManagerPage: View {
     @Bindable var client: RelayBoxClient
     let onOpenScanner: () -> Void
     @Environment(\.dismiss) private var dismiss
@@ -822,104 +816,98 @@ struct iOSServerManagerView: View {
     @AppStorage("relaybox.collapseLongText") private var collapseLongText = true
 
     var body: some View {
-        NavigationStack {
-            Form {
-                Section("已保存的服务端") {
-                    if client.profiles.isEmpty {
-                        Text("暂无服务端").foregroundStyle(.secondary)
-                    } else {
-                        ForEach(client.profiles) { p in
-                            HStack {
-                                VStack(alignment: .leading) {
-                                    Text(p.name).font(.headline)
-                                    Text("\(p.host):\(p.port)").font(.caption).foregroundStyle(.secondary)
-                                }
-                                Spacer()
-                                if client.activeServer?.id == p.id {
-                                    Text("当前").font(.caption).foregroundStyle(.green)
-                                }
-                                Button {
-                                    sharingProfile = p
-                                } label: {
-                                    Image(systemName: "qrcode")
-                                        .font(.title3)
-                                }
-                                .buttonStyle(.borderless)
+        Form {
+            Section("已保存的服务端") {
+                if client.profiles.isEmpty {
+                    Text("暂无服务端").foregroundStyle(.secondary)
+                } else {
+                    ForEach(client.profiles) { p in
+                        HStack {
+                            VStack(alignment: .leading) {
+                                Text(p.name).font(.headline)
+                                Text("\(p.host):\(p.port)").font(.caption).foregroundStyle(.secondary)
                             }
-                            .contentShape(Rectangle())
-                            .onTapGesture {
-                                client.selectServer(p)
-                                dismiss()
+                            Spacer()
+                            if client.activeServer?.id == p.id {
+                                Text("当前").font(.caption).foregroundStyle(.green)
                             }
+                            Button {
+                                sharingProfile = p
+                            } label: {
+                                Image(systemName: "qrcode")
+                                    .font(.title3)
+                            }
+                            .buttonStyle(.borderless)
                         }
-                        .onDelete { idxSet in
-                            for idx in idxSet {
-                                client.removeProfile(id: client.profiles[idx].id)
-                            }
+                        .contentShape(Rectangle())
+                        .onTapGesture {
+                            client.selectServer(p)
+                            dismiss()
+                        }
+                    }
+                    .onDelete { idxSet in
+                        for idx in idxSet {
+                            client.removeProfile(id: client.profiles[idx].id)
                         }
                     }
                 }
+            }
 
-                Section {
+            Section {
+                Button {
+                    onOpenScanner()
+                } label: {
+                    Label("扫描配对二维码添加", systemImage: "qrcode.viewfinder")
+                }
+            }
+
+            Section("显示设置") {
+                Toggle("折叠长文字（超过 4 行默认收起）", isOn: $collapseLongText)
+            }
+
+            Section("手动添加") {
+                TextField("名称（如 Office / Home）", text: $name)
+                TextField("局域网 IP（如 192.168.1.50）", text: $host)
+                    .keyboardType(.URL)
+                    .autocorrectionDisabled()
+                TextField("端口", text: $port)
+                    .keyboardType(.numberPad)
+                SecureField("Access Token", text: $token)
+                Button("测试并添加") {
+                    Task { await addManual() }
+                }
+                if let errorMsg {
+                    Text(errorMsg).font(.caption).foregroundStyle(.red)
+                }
+            }
+        }
+        .navigationTitle("服务端管理")
+        .navigationBarTitleDisplayMode(.inline)
+        .sheet(item: $sharingProfile) { p in
+            NavigationStack {
+                VStack(spacing: 16) {
+                    Spacer()
+                    Text(p.name).font(.title3.weight(.semibold))
+                    Text("\(p.host):\(p.port)").font(.footnote).foregroundStyle(.secondary)
+                    QRCodeView(content: p.pairingURI, size: 230)
+                        .shadow(radius: 4)
+                    Text("用另一台手机的 RelayBox 扫码即可直接配对")
+                        .font(.footnote)
+                        .foregroundStyle(.secondary)
                     Button {
-                        onOpenScanner()
+                        UIPasteboard.general.string = p.pairingURI
                     } label: {
-                        Label("扫描配对二维码添加", systemImage: "qrcode.viewfinder")
+                        Label("复制配对链接（给电脑 / CLI）", systemImage: "doc.on.doc")
                     }
+                    .buttonStyle(.borderedProminent)
+                    Spacer()
                 }
-
-                Section("显示设置") {
-                    Toggle("折叠长文字（超过 4 行默认收起）", isOn: $collapseLongText)
-                }
-
-                Section("手动添加") {
-                    TextField("名称（如 Office / Home）", text: $name)
-                    TextField("局域网 IP（如 192.168.1.50）", text: $host)
-                        .keyboardType(.URL)
-                        .autocorrectionDisabled()
-                    TextField("端口", text: $port)
-                        .keyboardType(.numberPad)
-                    SecureField("Access Token", text: $token)
-                    Button("测试并添加") {
-                        Task { await addManual() }
-                    }
-                    if let errorMsg {
-                        Text(errorMsg).font(.caption).foregroundStyle(.red)
-                    }
-                }
-            }
-            .navigationTitle("服务端管理")
-            .toolbar {
-                ToolbarItem(placement: .confirmationAction) {
-                    Button("完成") { dismiss() }
-                }
-            }
-            .sheet(item: $sharingProfile) { p in
-                NavigationStack {
-                    VStack(spacing: 16) {
-                        Spacer()
-                        Text(p.name).font(.title3.weight(.semibold))
-                        Text("\(p.host):\(p.port)").font(.footnote).foregroundStyle(.secondary)
-                        QRCodeView(content: p.pairingURI, size: 230)
-                            .shadow(radius: 4)
-                        Text("用另一台手机的 RelayBox 扫码即可直接配对")
-                            .font(.footnote)
-                            .foregroundStyle(.secondary)
-                        Button {
-                            UIPasteboard.general.string = p.pairingURI
-                        } label: {
-                            Label("复制配对链接（给电脑 / CLI）", systemImage: "doc.on.doc")
-                        }
-                        .buttonStyle(.borderedProminent)
-                        Spacer()
-                    }
-                    .padding()
-                    .navigationTitle("分享服务端配置")
-                    .navigationBarTitleDisplayMode(.inline)
-                    .toolbar {
-                        ToolbarItem(placement: .confirmationAction) {
-                            Button("完成") { sharingProfile = nil }
-                        }
+                .padding()
+                .navigationTitle("分享服务端配置")
+                .navigationBarTitleDisplayMode(.inline)
+                .toolbar {
+                    ToolbarItem(placement: .confirmationAction) {
+                        Button("完成") { sharingProfile = nil }
                     }
                 }
             }
